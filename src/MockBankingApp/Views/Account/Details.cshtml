@@ -1,0 +1,9 @@
+@model AccountRecord
+@{ ViewData["Title"] = "Account Detail"; }
+<h2>Account Detail</h2>
+<table class="data-table">
+    <tr><th>Account Type</th><td>@Model.Type</td></tr>
+    <tr><th>Account Number</th><td>@Model.MaskedNumber</td></tr>
+    <tr><th>Current Balance</th><td class="balance">@Model.CurrentBalance.ToString("C")</td></tr>
+</table>
+<p class="success">Account information loaded successfully.</p>

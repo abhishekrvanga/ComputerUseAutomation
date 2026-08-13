@@ -1,0 +1,16 @@
+@model MemberSearchViewModel
+@{ ViewData["Title"] = "Member Search"; }
+<h2>Member Inquiry</h2>
+<p>Enter a member number to locate an account relationship.</p>
+@if (!string.IsNullOrWhiteSpace(Model.ErrorMessage)) { <div class="error" role="alert">@Model.ErrorMessage</div> }
+<form method="post" action="/member/search">
+    @Html.AntiForgeryToken()
+    <table class="form-table">
+        <tr><td>Member ID:</td><td><input name="MemberId" value="@Model.MemberId" autocomplete="off" /></td></tr>
+        <tr><td></td><td><button type="submit">Search</button> <button type="reset">Clear</button></td></tr>
+    </table>
+</form>
+<div class="scenario-box">
+    <strong>Demo scenario IDs:</strong>
+    <span>10001 success</span> · <span>99999 not found</span> · <span>20001 slow</span> · <span>30001 dialog</span> · <span>40001 app error</span> · <span>50001 verification</span>
+</div>

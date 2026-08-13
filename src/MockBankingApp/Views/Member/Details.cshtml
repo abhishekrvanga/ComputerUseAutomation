@@ -1,0 +1,9 @@
+@model MemberRecord
+@{ ViewData["Title"] = "Member Detail"; }
+<h2>Member Detail</h2>
+<table class="data-table">
+    <tr><th>Member ID</th><td>@Model.MemberId</td></tr>
+    <tr><th>Member Name</th><td>@Model.Name</td></tr>
+    <tr><th>Status</th><td>Active</td></tr>
+</table>
+<p><a class="legacy-button" href="/member/accounts/@Model.MemberId">Accounts</a></p>

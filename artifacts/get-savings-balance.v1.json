@@ -1,0 +1,136 @@
+{
+  "id": "get-savings-balance",
+  "name": "Get Savings Balance",
+  "version": "1.3",
+  "surfaceType": "browser",
+  "inputs": [
+    { "name": "baseUrl", "type": "string", "required": true },
+    { "name": "employeeId", "type": "string", "required": true },
+    { "name": "memberId", "type": "string", "required": true }
+  ],
+  "outputs": [
+    { "name": "accountType", "type": "string" },
+    { "name": "accountNumber", "type": "string" },
+    { "name": "currentBalance", "type": "string" }
+  ],
+  "policy": {
+    "allowedHosts": ["localhost", "127.0.0.1"],
+    "allowedActions": ["navigate", "type", "click", "read", "wait", "assert"],
+    "humanApprovalActions": []
+  },
+  "steps": [
+    {
+      "id": "open-login",
+      "action": "navigate",
+      "valueExpression": "{{baseUrl}}/login"
+    },
+    {
+      "id": "enter-employee-id",
+      "action": "type",
+      "valueExpression": "{{employeeId}}",
+      "targets": [
+        { "type": "name", "value": "employeeId" },
+        { "type": "auto", "value": "Employee ID" }
+      ]
+    },
+    {
+      "id": "sign-in",
+      "action": "click",
+      "targets": [
+        { "type": "role", "value": "Sign In" },
+        { "type": "text", "value": "Sign In" }
+      ]
+    },
+    {
+      "id": "enter-member-id",
+      "action": "type",
+      "valueExpression": "{{memberId}}",
+      "targets": [
+        { "type": "name", "value": "MemberId" },
+        { "type": "auto", "value": "Member ID" }
+      ]
+    },
+    {
+      "id": "search-member",
+      "action": "click",
+      "targets": [
+        { "type": "role", "value": "Search" }
+      ]
+    },
+    {
+      "id": "open-accounts",
+      "action": "click",
+      "timeoutMs": 10000,
+      "targets": [
+        { "type": "role", "value": "Accounts" },
+        { "type": "text", "value": "Accounts" }
+      ]
+    },
+    {
+      "id": "dismiss-information-dialog",
+      "action": "click",
+      "optional": true,
+      "targets": [
+        { "type": "role", "value": "Continue" },
+        { "type": "text", "value": "Continue" }
+      ]
+    },
+    {
+      "id": "open-savings-account",
+      "action": "click",
+      "targets": [
+        { "type": "row", "value": "View", "context": "Savings" }
+      ]
+    },
+    {
+      "id": "read-account-type",
+      "action": "read",
+      "outputName": "accountType",
+      "targets": [
+        { "type": "auto", "value": "Account Type" }
+      ]
+    },
+    {
+      "id": "read-account-number",
+      "action": "read",
+      "outputName": "accountNumber",
+      "targets": [
+        { "type": "auto", "value": "Account Number" }
+      ]
+    },
+    {
+      "id": "read-current-balance",
+      "action": "read",
+      "outputName": "currentBalance",
+      "targets": [
+        { "type": "auto", "value": "Current Balance" },
+        { "type": "css", "value": ".balance" }
+      ]
+    }
+  ],
+  "businessOutcomes": [
+    {
+      "code": "MEMBER_NOT_FOUND",
+      "containsText": "No member was found for Member ID",
+      "message": "The requested member does not exist."
+    }
+  ],
+  "hardFailures": [
+    {
+      "code": "APPLICATION_ERROR",
+      "containsText": "Account servicing is currently unavailable",
+      "message": "The banking application reported that account servicing is unavailable."
+    }
+  ],
+  "escalationConditions": [
+    {
+      "code": "HUMAN_VERIFICATION_REQUIRED",
+      "containsText": "This confirmation represents a human attestation",
+      "message": "The workflow requires a human verification attestation before automation may continue."
+    }
+  ],
+  "successCheckpoint": {
+    "type": "textContains",
+    "value": "Account information loaded successfully."
+  }
+}

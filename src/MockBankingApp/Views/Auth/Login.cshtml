@@ -1,0 +1,11 @@
+@{ ViewData["Title"] = "Employee Login"; }
+<h2>Employee Sign In</h2>
+<p class="hint">Training environment. Use any non-empty employee ID.</p>
+@if (ViewBag.Error is not null) { <div class="error">@ViewBag.Error</div> }
+<form method="post" action="/login">
+    @Html.AntiForgeryToken()
+    <table class="form-table">
+        <tr><td>Employee ID:</td><td><input name="employeeId" autocomplete="off" /></td></tr>
+        <tr><td></td><td><button type="submit">Sign In</button></td></tr>
+    </table>
+</form>

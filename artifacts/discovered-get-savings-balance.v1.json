@@ -1,0 +1,199 @@
+{
+  "Id": "discovered-get-savings-balance",
+  "Name": "Discovered Get Savings Balance",
+  "Version": "1.0",
+  "SurfaceType": "browser",
+  "Inputs": [
+    {
+      "Name": "baseUrl",
+      "Type": "string",
+      "Required": true
+    },
+    {
+      "Name": "employeeId",
+      "Type": "string",
+      "Required": true
+    },
+    {
+      "Name": "memberId",
+      "Type": "string",
+      "Required": true
+    }
+  ],
+  "Outputs": [
+    {
+      "Name": "savingsBalance",
+      "Type": "string"
+    }
+  ],
+  "Steps": [
+    {
+      "Id": "discovery-00-navigate",
+      "Action": "navigate",
+      "ValueExpression": "{{baseUrl}}/login",
+      "OutputName": null,
+      "TimeoutMs": 10000,
+      "Optional": false,
+      "Targets": []
+    },
+    {
+      "Id": "discovery-01-type",
+      "Action": "type",
+      "ValueExpression": "{{employeeId}}",
+      "OutputName": null,
+      "TimeoutMs": 12000,
+      "Optional": false,
+      "Targets": [
+        {
+          "Type": "name",
+          "Value": "employeeId",
+          "Context": null
+        }
+      ]
+    },
+    {
+      "Id": "discovery-02-click",
+      "Action": "click",
+      "ValueExpression": null,
+      "OutputName": null,
+      "TimeoutMs": 12000,
+      "Optional": false,
+      "Targets": [
+        {
+          "Type": "role",
+          "Value": "Sign In",
+          "Context": null
+        }
+      ]
+    },
+    {
+      "Id": "discovery-03-type",
+      "Action": "type",
+      "ValueExpression": "{{memberId}}",
+      "OutputName": null,
+      "TimeoutMs": 12000,
+      "Optional": false,
+      "Targets": [
+        {
+          "Type": "name",
+          "Value": "MemberId",
+          "Context": null
+        }
+      ]
+    },
+    {
+      "Id": "discovery-04-click",
+      "Action": "click",
+      "ValueExpression": null,
+      "OutputName": null,
+      "TimeoutMs": 12000,
+      "Optional": false,
+      "Targets": [
+        {
+          "Type": "text",
+          "Value": "Search",
+          "Context": null
+        }
+      ]
+    },
+    {
+      "Id": "discovery-05-click",
+      "Action": "click",
+      "ValueExpression": null,
+      "OutputName": null,
+      "TimeoutMs": 12000,
+      "Optional": false,
+      "Targets": [
+        {
+          "Type": "role",
+          "Value": "Accounts",
+          "Context": null
+        }
+      ]
+    },
+    {
+      "Id": "discovery-05a-continue-dialog",
+      "Action": "click",
+      "ValueExpression": null,
+      "OutputName": null,
+      "TimeoutMs": 12000,
+      "Optional": true,
+      "Targets": [
+        {
+          "Type": "role",
+          "Value": "Continue",
+          "Context": null
+        }
+      ]
+    },
+    {
+      "Id": "discovery-06-click",
+      "Action": "click",
+      "ValueExpression": null,
+      "OutputName": null,
+      "TimeoutMs": 12000,
+      "Optional": false,
+      "Targets": [
+        {
+          "Type": "row",
+          "Value": "View",
+          "Context": "Savings"
+        }
+      ]
+    },
+    {
+      "Id": "discovery-07-savingsbalance",
+      "Action": "read",
+      "ValueExpression": null,
+      "OutputName": "savingsBalance",
+      "TimeoutMs": 12000,
+      "Optional": false,
+      "Targets": [
+        {
+          "Type": "label",
+          "Value": "Current Balance",
+          "Context": null
+        }
+      ]
+    }
+  ],
+  "BusinessOutcomes": [
+    {
+      "Code": "MEMBER_NOT_FOUND",
+      "ContainsText": "No member was found for Member ID",
+      "Message": "The requested member does not exist."
+    }
+  ],
+  "HardFailures": [
+    {
+      "Code": "APPLICATION_ERROR",
+      "ContainsText": "Account servicing is currently unavailable",
+      "Message": "The banking application reported that account servicing is unavailable."
+    }
+  ],
+  "EscalationConditions": [
+    {
+      "Code": "HUMAN_VERIFICATION_REQUIRED",
+      "ContainsText": "This confirmation represents a human attestation",
+      "Message": "The workflow requires a human verification attestation before automation may continue."
+    }
+  ],
+  "Policy": {
+    "AllowedHosts": [
+      "localhost"
+    ],
+    "AllowedActions": [
+      "navigate",
+      "type",
+      "click",
+      "read",
+      "wait",
+      "assert"
+    ],
+    "HumanApprovalActions": []
+  },
+  "SuccessCheckpoint": {
+    "Type": "textContains",
+    "Value": "Account Type Savings"
+  }
+}

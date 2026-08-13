@@ -1,0 +1,12 @@
+@model MemberRecord
+@{ ViewData["Title"] = "Verification Required"; }
+<h2>Additional Verification Required</h2>
+<div class="warning" role="alert">
+    Please confirm the member's verification status before continuing.
+</div>
+<p>This confirmation represents a human attestation and should not be performed automatically.</p>
+<form method="post" action="/member/verify/@Model.MemberId">
+    @Html.AntiForgeryToken()
+    <button type="submit">Verified</button>
+    <a href="/member/details/@Model.MemberId">Cancel</a>
+</form>

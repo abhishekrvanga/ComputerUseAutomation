@@ -1,0 +1,26 @@
+@model MemberRecord
+@{ ViewData["Title"] = "Accounts"; }
+<h2>Account Relationships</h2>
+@if (ViewBag.DialogRequired == true)
+{
+    <div class="dialog" role="dialog" aria-label="Account Information">
+        <h3>Account Information</h3>
+        <p>This information was refreshed overnight.</p>
+        <a class="legacy-button" href="/member/accounts/@Model.MemberId?continued=true">Continue</a>
+    </div>
+}
+else
+{
+    <p>Member: <strong>@Model.Name</strong> (@Model.MemberId)</p>
+    <table class="data-table">
+        <tr><th>Type</th><th>Account Number</th><th>Action</th></tr>
+        @foreach (var account in Model.Accounts)
+        {
+            <tr>
+                <td>@account.Type</td>
+                <td>@account.MaskedNumber</td>
+                <td><a href="/account/details/@account.AccountId">View</a></td>
+            </tr>
+        }
+    </table>
+}
